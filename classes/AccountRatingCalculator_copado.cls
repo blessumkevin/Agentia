@@ -4,28 +4,24 @@
  * @date 2026-03-19
  */
 public with sharing class AccountRatingCalculator_copado {
-
     // Constants for scoring thresholds
     private static final Integer HOT_THRESHOLD = 7;
     private static final Integer WARM_THRESHOLD = 4;
-
     // Scoring tier configuration
     private static final List<ScoringTier> REVENUE_TIERS = new List<ScoringTier>{
         new ScoringTier(10000000, 3), // $10M+ - 3 points
-        new ScoringTier(5000000, 2),  // $5M+ - 2 points
-        new ScoringTier(1000000, 1)   // $1M+ - 1 point
+        new ScoringTier(5000000, 2), // $5M+ - 2 points
+        new ScoringTier(1000000, 1) // $1M+ - 1 point
     };
-
     private static final List<ScoringTier> EMPLOYEE_TIERS = new List<ScoringTier>{
         new ScoringTier(1000, 3), // 1000+ employees - 3 points
-        new ScoringTier(500, 2),  // 500+ employees - 2 points
-        new ScoringTier(100, 1)   // 100+ employees - 1 point
+        new ScoringTier(500, 2), // 500+ employees - 2 points
+        new ScoringTier(100, 1) // 100+ employees - 1 point
     };
-
     private static final List<ScoringTier> OPPORTUNITY_TIERS = new List<ScoringTier>{
         new ScoringTier(10, 3), // 10+ opportunities - 3 points
-        new ScoringTier(5, 2),  // 5+ opportunities - 2 points
-        new ScoringTier(1, 1)   // 1+ opportunity - 1 point
+        new ScoringTier(5, 2), // 5+ opportunities - 2 points
+        new ScoringTier(1, 1) // 1+ opportunity - 1 point
     };
 
     /**
@@ -68,7 +64,7 @@ public with sharing class AccountRatingCalculator_copado {
     }
 
     /**
-     * @description Calculates and updates the rating for a single account
+     * @description Calculates the rating for a single account
      * @param accountId The ID of the account to calculate rating for
      * @return String The calculated rating (Hot/Warm/Cold)
      * @throws AccountRatingException if user lacks permissions or account not found
@@ -95,7 +91,7 @@ public with sharing class AccountRatingCalculator_copado {
     }
 
     /**
-     * @description Calculates and updates ratings for multiple accounts
+     * @description Calculates ratings for multiple accounts
      * @param accountIds Set of account IDs to process
      * @return Map<Id, String> Map of account IDs to their calculated ratings
      */
@@ -210,7 +206,6 @@ public with sharing class AccountRatingCalculator_copado {
          * @description The number of points awarded when the threshold is met
          */
         private Integer points;
-
         /**
          * @description Constructor for ScoringTier
          * @param threshold The minimum value required for this tier

@@ -1,18 +1,16 @@
 /**
- * @description Test class for AccountRatingCalculator
+ * @description Test class for AccountRatingCalculator_copado
  * @author ACME Corporation
  * @date 2026-03-19
  */
 @isTest
 private class AccountRatingCalculatorTest_copado {
-
     /**
      * @description Test data setup - creates accounts and opportunities for all test scenarios
      */
     @testSetup
     static void setupTestData() {
         List<Account> accounts = new List<Account>();
-
         // Hot Account - High revenue, high employees, many opportunities
         Account hotAccount = new Account(
             Name = 'Hot Test Account',
@@ -20,7 +18,6 @@ private class AccountRatingCalculatorTest_copado {
             NumberOfEmployees = 1500
         );
         accounts.add(hotAccount);
-
         // Warm Account - Medium revenue, medium employees, some opportunities
         Account warmAccount = new Account(
             Name = 'Warm Test Account',
@@ -28,7 +25,6 @@ private class AccountRatingCalculatorTest_copado {
             NumberOfEmployees = 600
         );
         accounts.add(warmAccount);
-
         // Cold Account - Low revenue, low employees, few opportunities
         Account coldAccount = new Account(
             Name = 'Cold Test Account',
@@ -36,7 +32,6 @@ private class AccountRatingCalculatorTest_copado {
             NumberOfEmployees = 50
         );
         accounts.add(coldAccount);
-
         // Zero values account
         Account zeroAccount = new Account(
             Name = 'Zero Test Account',
@@ -44,13 +39,11 @@ private class AccountRatingCalculatorTest_copado {
             NumberOfEmployees = 0
         );
         accounts.add(zeroAccount);
-
         // Null values account
         Account nullAccount = new Account(
             Name = 'Null Test Account'
         );
         accounts.add(nullAccount);
-
         insert accounts;
 
         // Create 12 opportunities for hot account (tier 1 = 3 points)
@@ -63,7 +56,6 @@ private class AccountRatingCalculatorTest_copado {
                 CloseDate = Date.today().addDays(30)
             ));
         }
-
         // Create 6 opportunities for warm account (tier 2 = 2 points)
         for (Integer i = 0; i < 6; i++) {
             allOpps.add(new Opportunity(
@@ -73,7 +65,6 @@ private class AccountRatingCalculatorTest_copado {
                 CloseDate = Date.today().addDays(30)
             ));
         }
-
         // Create 1 opportunity for cold account (tier 3 = 1 point)
         allOpps.add(new Opportunity(
             Name = 'Cold Opp',
@@ -81,7 +72,6 @@ private class AccountRatingCalculatorTest_copado {
             StageName = 'Prospecting',
             CloseDate = Date.today().addDays(30)
         ));
-
         insert allOpps;
     }
 
@@ -91,7 +81,6 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testHotRatingCalculation() {
         Account hotAccount = [SELECT Id FROM Account WHERE Name = 'Hot Test Account' LIMIT 1];
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             String rating = AccountRatingCalculator_copado.calculateAccountRating(hotAccount.Id);
@@ -106,7 +95,6 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testWarmRatingCalculation() {
         Account warmAccount = [SELECT Id FROM Account WHERE Name = 'Warm Test Account' LIMIT 1];
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             String rating = AccountRatingCalculator_copado.calculateAccountRating(warmAccount.Id);
@@ -121,7 +109,6 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testColdRatingCalculation() {
         Account coldAccount = [SELECT Id FROM Account WHERE Name = 'Cold Test Account' LIMIT 1];
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             String rating = AccountRatingCalculator_copado.calculateAccountRating(coldAccount.Id);
@@ -136,7 +123,6 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testZeroValuesAccount() {
         Account zeroAccount = [SELECT Id FROM Account WHERE Name = 'Zero Test Account' LIMIT 1];
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             String rating = AccountRatingCalculator_copado.calculateAccountRating(zeroAccount.Id);
@@ -151,7 +137,6 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testNullValuesAccount() {
         Account nullAccount = [SELECT Id FROM Account WHERE Name = 'Null Test Account' LIMIT 1];
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             String rating = AccountRatingCalculator_copado.calculateAccountRating(nullAccount.Id);
@@ -170,7 +155,6 @@ private class AccountRatingCalculatorTest_copado {
         for (Account acc : accounts) {
             accountIds.add(acc.Id);
         }
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             Map<Id, String> ratings = AccountRatingCalculator_copado.calculateAccountRatings(accountIds);
@@ -192,13 +176,11 @@ private class AccountRatingCalculatorTest_copado {
         for (Account acc : accounts) {
             accountIds.add(acc.Id);
         }
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             AccountRatingCalculator_copado.updateAccountRatings(accountIds);
         }
         Test.stopTest();
-
         List<Account> updatedAccounts = [SELECT Id, Name, Rating FROM Account];
         for (Account acc : updatedAccounts) {
             System.assertNotEquals(null, acc.Rating, 'Rating should be updated for account: ' + acc.Name);
@@ -229,7 +211,6 @@ private class AccountRatingCalculatorTest_copado {
     static void testInvalidAccountIdException() {
         String keyPrefix = Account.SObjectType.getDescribe().getKeyPrefix();
         Id fakeId = Id.valueOf(keyPrefix + '0'.repeat(15 - keyPrefix.length()));
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             try {
@@ -248,7 +229,6 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testEmptySetHandling() {
         Set<Id> emptySet = new Set<Id>();
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             Map<Id, String> ratings = AccountRatingCalculator_copado.calculateAccountRatings(emptySet);
@@ -281,7 +261,6 @@ private class AccountRatingCalculatorTest_copado {
             new Account(Name = 'Revenue Tier 3', AnnualRevenue = 1000000, NumberOfEmployees = 0)
         };
         insert testAccounts;
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             for (Account acc : testAccounts) {
@@ -303,7 +282,6 @@ private class AccountRatingCalculatorTest_copado {
             new Account(Name = 'Employee Tier 3', NumberOfEmployees = 100, AnnualRevenue = 0)
         };
         insert testAccounts;
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             for (Account acc : testAccounts) {
@@ -325,7 +303,6 @@ private class AccountRatingCalculatorTest_copado {
             NumberOfEmployees = 0
         );
         insert testAccount;
-
         List<Opportunity> opps = new List<Opportunity>();
         for (Integer i = 0; i < 10; i++) {
             opps.add(new Opportunity(
@@ -336,7 +313,6 @@ private class AccountRatingCalculatorTest_copado {
             ));
         }
         insert opps;
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             String rating = AccountRatingCalculator_copado.calculateAccountRating(testAccount.Id);
@@ -351,10 +327,8 @@ private class AccountRatingCalculatorTest_copado {
     @isTest
     static void testUpdateAccountRatingFromFlow() {
         Account hotAccount = [SELECT Id FROM Account WHERE Name = 'Hot Test Account' LIMIT 1];
-
         AccountRatingCalculator_copado.FlowRequest req = new AccountRatingCalculator_copado.FlowRequest();
         req.accountId = hotAccount.Id;
-
         Test.startTest();
         System.runAs(new User(Id = UserInfo.getUserId())) {
             AccountRatingCalculator_copado.updateAccountRatingFromFlow(
@@ -362,7 +336,6 @@ private class AccountRatingCalculatorTest_copado {
             );
         }
         Test.stopTest();
-
         Account updated = [SELECT Rating FROM Account WHERE Id = :hotAccount.Id];
         System.assertEquals('Hot', updated.Rating, 'Flow invocable should set Hot rating');
     }
