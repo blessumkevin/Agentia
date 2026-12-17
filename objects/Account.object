@@ -257,6 +257,16 @@
     <enableHistory>false</enableHistory>
     <externalSharingModel>Private</externalSharingModel>
     <fields>
+        <fullName>G2__c</fullName>
+        <externalId>false</externalId>
+        <label>G2</label>
+        <length>255</length>
+        <required>false</required>
+        <trackFeedHistory>false</trackFeedHistory>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
         <fullName>Abhi__c</fullName>
         <externalId>false</externalId>
         <label>Abhi</label>
@@ -633,4 +643,12 @@
         <showsStatus>true</showsStatus>
         <url>http://www.genwatt.com/genwatt/billing.htm?actname={!Account_Name}</url>
     </webLinks>
+    <validationRules>
+        <fullName>G2_Cannot_Be_Blank</fullName>
+        <active>true</active>
+        <description>Prevents saving an Account when G2 is blank.</description>
+        <errorConditionFormula>ISBLANK(G2__c)</errorConditionFormula>
+        <errorDisplayField>G2__c</errorDisplayField>
+        <errorMessage>G2 cannot be blank.</errorMessage>
+    </validationRules>
 </CustomObject>
