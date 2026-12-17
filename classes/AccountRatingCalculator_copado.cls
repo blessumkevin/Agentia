@@ -64,7 +64,7 @@ public with sharing class AccountRatingCalculator_copado {
     }
 
     /**
-     * @description Calculates the rating for a single account
+     * @description Calculates and updates the rating for a single account
      * @param accountId The ID of the account to calculate rating for
      * @return String The calculated rating (Hot/Warm/Cold)
      * @throws AccountRatingException if user lacks permissions or account not found
@@ -91,7 +91,7 @@ public with sharing class AccountRatingCalculator_copado {
     }
 
     /**
-     * @description Calculates ratings for multiple accounts
+     * @description Calculates and updates ratings for multiple accounts
      * @param accountIds Set of account IDs to process
      * @return Map<Id, String> Map of account IDs to their calculated ratings
      */

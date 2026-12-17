@@ -1,5 +1,5 @@
 /**
- * @description Test class for AccountRatingCalculator_copado
+ * @description Test class for AccountRatingCalculator
  * @author ACME Corporation
  * @date 2026-03-19
  */
@@ -45,7 +45,6 @@ private class AccountRatingCalculatorTest_copado {
         );
         accounts.add(nullAccount);
         insert accounts;
-
         // Create 12 opportunities for hot account (tier 1 = 3 points)
         List<Opportunity> allOpps = new List<Opportunity>();
         for (Integer i = 0; i < 12; i++) {
